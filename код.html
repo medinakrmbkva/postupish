@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МИРЭА: путь к поступлению</title>
+
+  <link rel="stylesheet" href="стили.css">
+
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">M</div><div><strong>МИРЭА: путь к поступлению</strong><small>ПУТЬ К ПОСТУПЛЕНИЮ</small></div></div>
+ <div class="nav-label">ЛИЧНЫЙ КАБИНЕТ</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="navtxt">Главная</span></button>
+  <button data-page="ege"><span class="ico">▤</span><span class="navtxt">Вступительные экзамены</span></button>
+  <button data-page="programs"><span class="ico">⌘</span><span class="navtxt">Специальности</span></button>
+  <button data-page="achievements"><span class="ico"></span><span class="navtxt">Обо мне</span></button>
+  <button data-page="olympiads"><span class="ico"></span><span class="navtxt">Олимпиады</span></button>
+  <button data-page="analytics"><span class="ico">▥</span><span class="navtxt">Аналитика</span></button>
+ </nav>
+ <div class="nav-label">АККАУНТ</div>
+ <nav class="nav"><button data-page="profile"><span class="ico">◉</span><span class="navtxt">Профиль</span></button></nav>
+ 
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb"><span class="crumb-brand">МИРЭА: путь к поступлению</span><span style="color:#c5c5d5"> / </span> <b id="crumb">Главная</b></div><div class="topright"><span class="year">ПРИЁМ 2027 · РАБОЧИЙ ПРОТОТИП</span><div class="avatar" id="avatar">А</div></div></header>
+ <div class="content">
+  
+  <section class="page active" id="page-dashboard">
+   <span id="helloName" hidden>абитуриент</span>
+   <div class="home-welcome">
+    <div class="home-welcome-kicker">Твой маршрут в университет</div>
+    <h1>Привет, абитуриент!</h1>
+    <p>От первых достижений — к студенческому будущему</p>
+   </div>
+  
+ <div class="home-overview-grid">
+  <div class="home-mini-card score-tile"><div><b>Вступительные экзамены</b><span>Вся информация об вступительных экзаменах</span></div></div>
+  <div class="home-mini-card about-tile"><div><b>Обо мне</b><span>Твое портфолио</span></div></div>
+  <div class="home-mini-card olymp-tile"><div><b>Достижения</b><span>Твои награды и успехи</span></div></div>
+ </div>
+
+ <div class="home-card probability-card">
+  <div class="home-card-head"><h3>Вероятность поступления</h3></div>
+  <div class="probability-topline"><span>Динамика по неделям</span><span class="probability-pill">Демонстрационный пример</span></div>
+  <div class="probability-chart-wrap"><svg class="probability-chart" viewBox="0 0 1100 270" role="img" aria-label="Пример колеблющейся динамики вероятности поступления по неделям">
+   <defs>
+    <linearGradient id="probFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#27b8ae" stop-opacity=".28"/><stop offset="100%" stop-color="#27b8ae" stop-opacity="0"/></linearGradient>
+    <linearGradient id="probLine" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#3979d8"/><stop offset="55%" stop-color="#24aaa7"/><stop offset="100%" stop-color="#56c8ae"/></linearGradient>
+    <filter id="probShadow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+   </defs>
+   <g stroke="#e8edf3" stroke-width="1" stroke-dasharray="4 6"><line x1="65" y1="30" x2="1070" y2="30"/><line x1="65" y1="82" x2="1070" y2="82"/><line x1="65" y1="134" x2="1070" y2="134"/><line x1="65" y1="186" x2="1070" y2="186"/></g>
+   <g fill="#8491a2" font-size="12"><text x="22" y="34">100%</text><text x="29" y="86">75%</text><text x="29" y="138">50%</text><text x="29" y="190">25%</text></g>
+   <path d="M78.0 176.0 L86.7 136.8 L95.3 122.7 L104.0 80.5 L112.7 66.4 L121.3 74.8 L130.0 119.4 L138.7 137.0 L147.3 190.5 L156.0 170.7 L164.7 133.0 L173.3 120.3 L182.0 81.6 L190.7 75.3 L199.3 109.8 L208.0 116.3 L216.7 150.8 L225.3 125.6 L234.0 108.9 L242.7 65.1 L251.3 57.4 L260.0 55.2 L268.7 87.0 L277.3 143.9 L286.0 174.8 L294.7 183.8 L303.3 172.0 L312.0 132.3 L320.7 120.6 L329.3 85.1 L338.0 114.6 L346.7 117.1 L355.3 155.6 L364.0 163.8 L372.7 125.8 L381.3 112.9 L390.0 73.9 L398.7 36.0 L407.3 85.8 L416.0 107.6 L424.7 157.4 L433.3 173.2 L442.0 161.6 L450.7 115.9 L459.3 106.3 L468.0 71.6 L476.7 69.2 L485.3 102.3 L494.0 109.3 L502.7 117.3 L511.3 122.1 L520.0 84.8 L528.7 75.5 L537.3 32.2 L546.0 54.7 L554.7 79.6 L563.3 140.4 L572.0 176.3 L580.7 177.2 L589.3 164.5 L598.0 125.8 L606.7 88.1 L615.3 91.2 L624.0 97.6 L632.7 132.1 L641.3 132.6 L650.0 151.8 L658.7 108.1 L667.3 100.4 L676.0 67.6 L684.7 37.7 L693.3 87.3 L702.0 110.9 L710.7 135.4 L719.3 185.0 L728.0 153.1 L736.7 149.1 L745.3 111.2 L754.0 102.2 L762.7 107.8 L771.3 154.5 L780.0 176.3 L788.7 194.1 L797.3 187.6 L806.0 141.1 L814.7 95.6 L823.3 75.2 L832.0 64.9 L840.7 101.9 L849.3 104.8 L858.0 136.7 L866.7 114.1 L875.3 105.4 L884.0 71.6 L892.7 33.9 L901.3 51.7 L910.0 81.6 L918.7 112.5 L927.3 168.4 L936.0 173.3 L944.7 160.1 L953.3 112.9 L962.0 94.7 L970.7 60.9 L979.3 102.8 L988.0 119.6 L996.7 132.5 L1005.3 165.0 L1014.0 127.7 L1022.7 91.5 L1031.3 80.2 L1040.0 41.0 L1040 210 L78 210 Z" fill="url(#probFill)"/>
+   <path d="M78.0 176.0 L86.7 136.8 L95.3 122.7 L104.0 80.5 L112.7 66.4 L121.3 74.8 L130.0 119.4 L138.7 137.0 L147.3 190.5 L156.0 170.7 L164.7 133.0 L173.3 120.3 L182.0 81.6 L190.7 75.3 L199.3 109.8 L208.0 116.3 L216.7 150.8 L225.3 125.6 L234.0 108.9 L242.7 65.1 L251.3 57.4 L260.0 55.2 L268.7 87.0 L277.3 143.9 L286.0 174.8 L294.7 183.8 L303.3 172.0 L312.0 132.3 L320.7 120.6 L329.3 85.1 L338.0 114.6 L346.7 117.1 L355.3 155.6 L364.0 163.8 L372.7 125.8 L381.3 112.9 L390.0 73.9 L398.7 36.0 L407.3 85.8 L416.0 107.6 L424.7 157.4 L433.3 173.2 L442.0 161.6 L450.7 115.9 L459.3 106.3 L468.0 71.6 L476.7 69.2 L485.3 102.3 L494.0 109.3 L502.7 117.3 L511.3 122.1 L520.0 84.8 L528.7 75.5 L537.3 32.2 L546.0 54.7 L554.7 79.6 L563.3 140.4 L572.0 176.3 L580.7 177.2 L589.3 164.5 L598.0 125.8 L606.7 88.1 L615.3 91.2 L624.0 97.6 L632.7 132.1 L641.3 132.6 L650.0 151.8 L658.7 108.1 L667.3 100.4 L676.0 67.6 L684.7 37.7 L693.3 87.3 L702.0 110.9 L710.7 135.4 L719.3 185.0 L728.0 153.1 L736.7 149.1 L745.3 111.2 L754.0 102.2 L762.7 107.8 L771.3 154.5 L780.0 176.3 L788.7 194.1 L797.3 187.6 L806.0 141.1 L814.7 95.6 L823.3 75.2 L832.0 64.9 L840.7 101.9 L849.3 104.8 L858.0 136.7 L866.7 114.1 L875.3 105.4 L884.0 71.6 L892.7 33.9 L901.3 51.7 L910.0 81.6 L918.7 112.5 L927.3 168.4 L936.0 173.3 L944.7 160.1 L953.3 112.9 L962.0 94.7 L970.7 60.9 L979.3 102.8 L988.0 119.6 L996.7 132.5 L1005.3 165.0 L1014.0 127.7 L1022.7 91.5 L1031.3 80.2 L1040.0 41.0" fill="none" stroke="#b4e8df" stroke-width="3" opacity=".28" filter="url(#probShadow)"/>
+   <path d="M78.0 176.0 L86.7 136.8 L95.3 122.7 L104.0 80.5 L112.7 66.4 L121.3 74.8 L130.0 119.4 L138.7 137.0 L147.3 190.5 L156.0 170.7 L164.7 133.0 L173.3 120.3 L182.0 81.6 L190.7 75.3 L199.3 109.8 L208.0 116.3 L216.7 150.8 L225.3 125.6 L234.0 108.9 L242.7 65.1 L251.3 57.4 L260.0 55.2 L268.7 87.0 L277.3 143.9 L286.0 174.8 L294.7 183.8 L303.3 172.0 L312.0 132.3 L320.7 120.6 L329.3 85.1 L338.0 114.6 L346.7 117.1 L355.3 155.6 L364.0 163.8 L372.7 125.8 L381.3 112.9 L390.0 73.9 L398.7 36.0 L407.3 85.8 L416.0 107.6 L424.7 157.4 L433.3 173.2 L442.0 161.6 L450.7 115.9 L459.3 106.3 L468.0 71.6 L476.7 69.2 L485.3 102.3 L494.0 109.3 L502.7 117.3 L511.3 122.1 L520.0 84.8 L528.7 75.5 L537.3 32.2 L546.0 54.7 L554.7 79.6 L563.3 140.4 L572.0 176.3 L580.7 177.2 L589.3 164.5 L598.0 125.8 L606.7 88.1 L615.3 91.2 L624.0 97.6 L632.7 132.1 L641.3 132.6 L650.0 151.8 L658.7 108.1 L667.3 100.4 L676.0 67.6 L684.7 37.7 L693.3 87.3 L702.0 110.9 L710.7 135.4 L719.3 185.0 L728.0 153.1 L736.7 149.1 L745.3 111.2 L754.0 102.2 L762.7 107.8 L771.3 154.5 L780.0 176.3 L788.7 194.1 L797.3 187.6 L806.0 141.1 L814.7 95.6 L823.3 75.2 L832.0 64.9 L840.7 101.9 L849.3 104.8 L858.0 136.7 L866.7 114.1 L875.3 105.4 L884.0 71.6 L892.7 33.9 L901.3 51.7 L910.0 81.6 L918.7 112.5 L927.3 168.4 L936.0 173.3 L944.7 160.1 L953.3 112.9 L962.0 94.7 L970.7 60.9 L979.3 102.8 L988.0 119.6 L996.7 132.5 L1005.3 165.0 L1014.0 127.7 L1022.7 91.5 L1031.3 80.2 L1040.0 41.0" fill="none" stroke="url(#probLine)" stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="miter"/>
+   <g fill="#fff" stroke="#24aaa7" stroke-width="1.4"><circle cx="78.0" cy="176.0" r="2.3"/><circle cx="86.7" cy="136.8" r="2.3"/><circle cx="95.3" cy="122.7" r="2.3"/><circle cx="104.0" cy="80.5" r="2.3"/><circle cx="112.7" cy="66.4" r="2.3"/><circle cx="121.3" cy="74.8" r="2.3"/><circle cx="130.0" cy="119.4" r="2.3"/><circle cx="138.7" cy="137.0" r="2.3"/><circle cx="147.3" cy="190.5" r="2.3"/><circle cx="156.0" cy="170.7" r="2.3"/><circle cx="164.7" cy="133.0" r="2.3"/><circle cx="173.3" cy="120.3" r="2.3"/><circle cx="182.0" cy="81.6" r="2.3"/><circle cx="190.7" cy="75.3" r="2.3"/><circle cx="199.3" cy="109.8" r="2.3"/><circle cx="208.0" cy="116.3" r="2.3"/><circle cx="216.7" cy="150.8" r="2.3"/><circle cx="225.3" cy="125.6" r="2.3"/><circle cx="234.0" cy="108.9" r="2.3"/><circle cx="242.7" cy="65.1" r="2.3"/><circle cx="251.3" cy="57.4" r="2.3"/><circle cx="260.0" cy="55.2" r="2.3"/><circle cx="268.7" cy="87.0" r="2.3"/><circle cx="277.3" cy="143.9" r="2.3"/><circle cx="286.0" cy="174.8" r="2.3"/><circle cx="294.7" cy="183.8" r="2.3"/><circle cx="303.3" cy="172.0" r="2.3"/><circle cx="312.0" cy="132.3" r="2.3"/><circle cx="320.7" cy="120.6" r="2.3"/><circle cx="329.3" cy="85.1" r="2.3"/><circle cx="338.0" cy="114.6" r="2.3"/><circle cx="346.7" cy="117.1" r="2.3"/><circle cx="355.3" cy="155.6" r="2.3"/><circle cx="364.0" cy="163.8" r="2.3"/><circle cx="372.7" cy="125.8" r="2.3"/><circle cx="381.3" cy="112.9" r="2.3"/><circle cx="390.0" cy="73.9" r="2.3"/><circle cx="398.7" cy="36.0" r="2.3"/><circle cx="407.3" cy="85.8" r="2.3"/><circle cx="416.0" cy="107.6" r="2.3"/><circle cx="424.7" cy="157.4" r="2.3"/><circle cx="433.3" cy="173.2" r="2.3"/><circle cx="442.0" cy="161.6" r="2.3"/><circle cx="450.7" cy="115.9" r="2.3"/><circle cx="459.3" cy="106.3" r="2.3"/><circle cx="468.0" cy="71.6" r="2.3"/><circle cx="476.7" cy="69.2" r="2.3"/><circle cx="485.3" cy="102.3" r="2.3"/><circle cx="494.0" cy="109.3" r="2.3"/><circle cx="502.7" cy="117.3" r="2.3"/><circle cx="511.3" cy="122.1" r="2.3"/><circle cx="520.0" cy="84.8" r="2.3"/><circle cx="528.7" cy="75.5" r="2.3"/><circle cx="537.3" cy="32.2" r="2.3"/><circle cx="546.0" cy="54.7" r="2.3"/><circle cx="554.7" cy="79.6" r="2.3"/><circle cx="563.3" cy="140.4" r="2.3"/><circle cx="572.0" cy="176.3" r="2.3"/><circle cx="580.7" cy="177.2" r="2.3"/><circle cx="589.3" cy="164.5" r="2.3"/><circle cx="598.0" cy="125.8" r="2.3"/><circle cx="606.7" cy="88.1" r="2.3"/><circle cx="615.3" cy="91.2" r="2.3"/><circle cx="624.0" cy="97.6" r="2.3"/><circle cx="632.7" cy="132.1" r="2.3"/><circle cx="641.3" cy="132.6" r="2.3"/><circle cx="650.0" cy="151.8" r="2.3"/><circle cx="658.7" cy="108.1" r="2.3"/><circle cx="667.3" cy="100.4" r="2.3"/><circle cx="676.0" cy="67.6" r="2.3"/><circle cx="684.7" cy="37.7" r="2.3"/><circle cx="693.3" cy="87.3" r="2.3"/><circle cx="702.0" cy="110.9" r="2.3"/><circle cx="710.7" cy="135.4" r="2.3"/><circle cx="719.3" cy="185.0" r="2.3"/><circle cx="728.0" cy="153.1" r="2.3"/><circle cx="736.7" cy="149.1" r="2.3"/><circle cx="745.3" cy="111.2" r="2.3"/><circle cx="754.0" cy="102.2" r="2.3"/><circle cx="762.7" cy="107.8" r="2.3"/><circle cx="771.3" cy="154.5" r="2.3"/><circle cx="780.0" cy="176.3" r="2.3"/><circle cx="788.7" cy="194.1" r="2.3"/><circle cx="797.3" cy="187.6" r="2.3"/><circle cx="806.0" cy="141.1" r="2.3"/><circle cx="814.7" cy="95.6" r="2.3"/><circle cx="823.3" cy="75.2" r="2.3"/><circle cx="832.0" cy="64.9" r="2.3"/><circle cx="840.7" cy="101.9" r="2.3"/><circle cx="849.3" cy="104.8" r="2.3"/><circle cx="858.0" cy="136.7" r="2.3"/><circle cx="866.7" cy="114.1" r="2.3"/><circle cx="875.3" cy="105.4" r="2.3"/><circle cx="884.0" cy="71.6" r="2.3"/><circle cx="892.7" cy="33.9" r="2.3"/><circle cx="901.3" cy="51.7" r="2.3"/><circle cx="910.0" cy="81.6" r="2.3"/><circle cx="918.7" cy="112.5" r="2.3"/><circle cx="927.3" cy="168.4" r="2.3"/><circle cx="936.0" cy="173.3" r="2.3"/><circle cx="944.7" cy="160.1" r="2.3"/><circle cx="953.3" cy="112.9" r="2.3"/><circle cx="962.0" cy="94.7" r="2.3"/><circle cx="970.7" cy="60.9" r="2.3"/><circle cx="979.3" cy="102.8" r="2.3"/><circle cx="988.0" cy="119.6" r="2.3"/><circle cx="996.7" cy="132.5" r="2.3"/><circle cx="1005.3" cy="165.0" r="2.3"/><circle cx="1014.0" cy="127.7" r="2.3"/><circle cx="1022.7" cy="91.5" r="2.3"/><circle cx="1031.3" cy="80.2" r="2.3"/><circle cx="1040.0" cy="41.0" r="2.3"/></g>
+   <g fill="#657386" font-size="11" text-anchor="middle"><text x="78.0" y="239">1 нед.</text><text x="220.5" y="239">5 нед.</text><text x="363.0" y="239">9 нед.</text><text x="505.6" y="239">13 нед.</text><text x="648.1" y="239">17 нед.</text><text x="790.6" y="239">21 нед.</text><text x="933.1" y="239">25 нед.</text><text x="1040.0" y="239">28 нед.</text></g>
+  </svg></div>
+  <div class="probability-legend">Условная иллюстрация: линия специально показывает подъёмы и спады. Это не расчёт реальных шансов на поступление.</div>
+ </div>
+
+  <div class="home-card gantt-card" style="margin-bottom:14px">
+   <div class="home-card-head"><h3>Диаграмма Ганта</h3></div>
+   <p class="gantt-description">План подготовки абитуриентов с сентября по февраль.</p>
+   <div class="gantt-scroll"><div class="gantt-grid" id="ganttGrid"></div></div>
+   <div class="gantt-footnote">Данные условные и приведены только для демонстрации интерфейса.</div>
+  </div>
+
+  <div class="home-lower events-section">
+    <div class="home-card events-card">
+     <div class="home-card-head"><div><span class="events-kicker">ЖИЗНЬ УНИВЕРСИТЕТА</span><h3>События и возможности</h3></div><a class="home-link" href="https://t.me/priem_mirea" target="_blank" rel="noopener noreferrer">Анонсы МИРЭА ↗</a></div>
+     <p class="events-intro">Не только дни открытых дверей: участвуй в олимпиадах, знакомься с лабораториями и пробуй себя на мастер-классах.</p>
+     <div class="events-grid">
+      <article class="event-feature event-olymp"><div class="event-category">ОЛИМПИАДА · 9–11 КЛАССЫ</div><h4>Многопрофильная олимпиада РТУ МИРЭА</h4><p>Математика, физика, информатика и химия.</p><div class="event-timing"><b>До 1 февраля 2027</b><span>заочный отборочный этап</span></div><div class="event-timing"><b>21 марта 2027</b><span>очный заключительный этап</span></div>
+      </article>
+      <article class="event-feature event-open"><div class="event-category">ЗНАКОМСТВО С УНИВЕРСИТЕТОМ</div><h4>Дни открытых дверей</h4><p>Презентации направлений, встречи с преподавателями и ответы на вопросы о поступлении.</p><span class="event-note">Даты публикуются в календаре мероприятий</span></article>
+      <article class="event-feature event-lab"><div class="event-category">ПРАКТИКА И ПРОФОРИЕНТАЦИЯ</div><h4>Экскурсии и мастер-классы</h4><p>Знакомство с лабораториями, мастер-классы по программированию и инженерным технологиям.</p><span class="event-note">Следи за новыми анонсами</span></article>
+      <article class="event-feature event-study"><div class="event-category">ОБУЧЕНИЕ И ПОДГОТОВКА</div><h4>Интенсивы и открытые лекции</h4><p>Тематические занятия, разборы задач и встречи для школьников.</p><span class="event-note">Расписание зависит от набора мероприятий</span></article>
+     </div>
+     <div class="events-source">Сроки олимпиады указаны по анонсу РТУ МИРЭА на сезон 2026/2027. Даты остальных мероприятий проверяй в официальных анонсах перед регистрацией.</div>
+    </div>
+   </div>
+  </section>
+
+
+  <section class="page" id="page-ege">
+   <div class="page-head"><div><div class="eyebrow">РЕЗУЛЬТАТЫ И ЦЕЛИ</div><h1>Вступительные экзамены</h1><p>Вноси результаты вступительных испытаний и сравнивай их с целями.</p></div><span class="tag">МАКСИМУМ 100 ЗА ПРЕДМЕТ</span></div>
+   <div class="grid cols">
+    <div class="card"><div class="card-head"><h3>Добавить / изменить результат</h3></div><div class="form-grid">
+     <div class="field"><label>Предмет</label><select id="egeSubject"><option>Русский язык</option><option>Математика (профиль)</option><option>Информатика</option><option>Физика</option><option>Химия</option><option>Обществознание</option><option>Иностранный язык</option><option>Биология</option></select></div>
+     <div class="field"><label>Текущий балл</label><input id="egeScore" type="number" min="0" max="100" placeholder="Например, 78"></div>
+     <div class="field"><label>Желаемый балл</label><input id="egeTarget" type="number" min="0" max="100" placeholder="Например, 90"></div>
+     <div class="field"><label>Тип результата</label><select id="egeType"><option>Пробный экзамен</option><option>Результат вступительного экзамена</option><option>Самостоятельная оценка</option></select></div>
+    </div><div class="actions"><button class="primary" onclick="saveEge()">Сохранить результат</button><button class="ghost" onclick="clearEgeForm()">Очистить</button></div></div>
+    <div class="card"><div class="card-head"><h3>Сводка</h3></div><div style="font-size:36px;font-weight:850" id="egeSum">0 <span class="muted" style="font-size:13px;font-weight:500">баллов</span></div><p class="muted small">Сумма внесённых результатов. Не является конкурсным баллом.</p><div id="egeBars"></div></div>
+   </div>
+   <div class="card" style="margin-top:18px"><div class="card-head"><h3>Мои результаты</h3><span class="small muted">Нажми удалить, чтобы убрать запись</span></div><div id="egeTable"></div></div>
+  </section>
+
+  <section class="page" id="page-programs">
+   <div class="page-head"><div><div class="eyebrow">ВЫБОР БУДУЩЕГО</div><h1>Специальности</h1><p>Отмечай интересные направления и сравнивай их между собой.</p></div><button class="secondary" onclick="showPage('analytics')">Сравнить выбранное ↗</button></div>
+   <div class="callout">Каталог основан на правилах приёма РТУ МИРЭА на 2026/2027 учебный год для головного университета в Москве: бакалавриат и специалитет. Названия профилей приведены по документу приёмной комиссии. Вступительные испытания и количество мест проверяй на официальном сайте — они могут различаться по профилям.</div>
+    <p class="small" style="margin:-5px 0 15px"><a href="https://priem.mirea.ru/" target="_blank" rel="noopener noreferrer" style="color:#286b68;font-weight:700">Приёмная комиссия МИРЭА ↗</a> · <a href="https://www.mirea.ru/sveden/education/" target="_blank" rel="noopener noreferrer" style="color:#286b68;font-weight:700">Образовательные программы ↗</a></p>
+   <div class="card" style="margin-bottom:16px;padding:14px"><div class="field"><label for="programSearch">Поиск по направлению или профилю</label><input id="programSearch" type="search" placeholder="Например: программная инженерия, дизайн, робототехника..."></div><div class="small muted" style="margin-top:9px">В каталоге: <b id="programTotal">0</b> образовательных программ</div></div>
+   <div class="grid programs" id="programCards"></div>
+   <div class="card" style="margin-top:18px"><div class="card-head"><h3>Мои приоритеты</h3><span class="tag" id="chosenCount">0 выбрано</span></div><div id="chosenPrograms" class="muted small">Пока ничего не выбрано. Добавь направления выше.</div></div>
+  </section>
+
+  <section class="page" id="page-achievements">
+   <div class="page-head"><div><div class="eyebrow">ПОРТФОЛИО АБИТУРИЕНТА</div><h1>Личные достижения</h1><p>Собери в одном месте дипломы, сертификаты и другие успехи.</p></div></div>
+   <div class="grid cols">
+    <div class="card"><div class="card-head"><h3>Добавить достижение</h3></div><div class="form-grid">
+     <div class="field full"><label>Название достижения</label><input id="achName" placeholder="Например, призёр регионального конкурса"></div>
+     <div class="field"><label>Категория</label><select id="achCategory"><option>Конкурс</option><option>Волонтёрство</option><option>Спорт</option><option>Творчество</option><option>Научная деятельность</option><option>Сертификат / курс</option><option>Другое</option></select></div>
+     <div class="field"><label>Год</label><input id="achYear" type="number" min="2000" max="2035" value="2026"></div>
+     <div class="field full"><label>Комментарий / организация (необязательно)</label><input id="achNote" placeholder="Организатор, уровень, ссылка на подтверждение"></div>
+    </div><div class="actions"><button class="primary" onclick="addAchievement()">Добавить в портфолио</button></div></div>
+    <div class="card"><div class="card-head"><h3>Моё портфолио</h3><span class="tag green" id="achTotal">0 записей</span></div><div id="achList" class="empty">Здесь появятся твои достижения.</div></div>
+   </div>
+   <div class="card" style="margin-top:18px;max-width:720px"><div class="card-head"><h3>GitHub — мои IT-проекты</h3><span class="tag">ПОРТФОЛИО</span></div><p class="muted small">Добавь ссылку на свой GitHub, чтобы показать проекты и практические навыки в портфолио абитуриента.</p><div class="field"><label>Ссылка на профиль GitHub</label><input id="achievementGithub" type="url" placeholder="https://github.com/username"></div><div class="github-profile-preview" id="achievementGithubPreview">GitHub пока не добавлен.</div><div class="actions"><button class="primary" onclick="saveGithub()">Сохранить GitHub</button><button class="ghost" onclick="clearGithub()">Удалить ссылку</button></div></div>
+   <div class="callout" style="margin-top:18px">Не каждое достижение даёт дополнительные баллы при поступлении. Учитываются только те достижения и документы, которые соответствуют правилам приёма конкретного года и направления.</div>
+  </section>
+
+  <section class="page" id="page-olympiads">
+   <div class="page-head"><div><div class="eyebrow">УЧАСТИЕ И РЕЗУЛЬТАТЫ</div><h1>Олимпиады</h1><p>Отслеживай участие, результаты и подтверждающие документы.</p></div></div>
+   <div class="grid cols">
+    <div class="card"><div class="card-head"><h3>Добавить олимпиаду</h3></div><div class="form-grid">
+     <div class="field full"><label>Название олимпиады</label><input id="olName" placeholder="Название олимпиады"></div>
+     <div class="field"><label>Предмет</label><select id="olSubject"><option>Информатика</option><option>Математика</option><option>Физика</option><option>Химия</option><option>Русский язык</option><option>Другое</option></select></div>
+     <div class="field"><label>Уровень</label><select id="olLevel"><option>Школьный</option><option>Муниципальный</option><option>Региональный</option><option>Заключительный</option><option>Всероссийская</option><option>Международный</option></select></div>
+     <div class="field"><label>Статус</label><select id="olStatus"><option>Планирую участвовать</option><option>Участвую</option><option>Призёр</option><option>Победитель</option><option>Участник</option></select></div>
+     <div class="field"><label>Год</label><input id="olYear" type="number" value="2026" min="2000" max="2035"></div>
+    </div><div class="actions"><button class="primary" onclick="addOlympiad()">Сохранить олимпиаду</button></div></div>
+    <div class="card"><div class="card-head"><h3>Мой список</h3><span class="tag" id="olTotal">0 олимпиад</span></div><div id="olList" class="empty">Добавь олимпиады, в которых участвуешь или планируешь участвовать.</div></div>
+   </div>
+   <div class="callout" style="margin-top:18px">Победа или призовое место не гарантируют льготу автоматически. Проверь, входит ли олимпиада в действующий перечень, соответствие профиля вступительные экзамены, необходимость подтверждения результата и условия конкретной программы.</div>
+  </section>
+
+  <section class="page" id="page-analytics">
+   <div class="page-head"><div><div class="eyebrow">АНАЛИЗ И СРАВНЕНИЕ</div><h1>Аналитика поступления</h1><p>Посмотри на свои результаты целиком и сравни выбранные направления.</p></div></div>
+   <div class="grid cols">
+    <div class="card"><div class="card-head"><h3>Профиль вступительных экзаменов</h3></div><div id="analyticsBars"></div><p class="muted small">График показывает только внесённые тобой баллы и цели.</p></div>
+    <div class="card"><div class="card-head"><h3>Портфолио</h3></div><div style="font-size:38px;font-weight:850" id="portfolioBig">0</div><p class="muted small">Всего записей в портфолио и олимпиадах.</p><div class="goal"><div class="goal-ico"></div><div><b id="olWin">0</b><small>побед и призовых мест</small></div></div><div class="goal"><div class="goal-ico"></div><div><b id="achBig">0</b><small>личных достижений</small></div></div></div>
+   </div>
+   <div class="card" style="margin-top:18px"><div class="card-head"><h3>Сравнение выбранных направлений</h3><span class="tag yellow">ТРЕБУЕТ ПРОВЕРКИ</span></div><div id="comparison"></div><p class="muted small">Для честного сравнения внеси официальные проходные баллы и предметы вступительные экзамены из правил приёма нужного года. Сервис показывает учебные показатели и условное сравнение, а не реальную вероятность зачисления.</p></div>
+  </section>
+
+  <section class="page" id="page-profile">
+   <div class="page-head"><div><div class="eyebrow">ЛИЧНЫЕ ДАННЫЕ</div><h1>Профиль абитуриента</h1><p>Эти данные используются для персонализации личного кабинета.</p></div></div>
+   <div class="card" style="max-width:720px"><div class="card-head"><h3>Основная информация</h3></div><div class="form-grid">
+    <div class="field"><label>Как к тебе обращаться</label><input id="profileName" placeholder="Имя"></div>
+    <div class="field"><label>Год поступления</label><select id="profileYear"><option>2027</option><option>2028</option><option>2029</option></select></div>
+    <div class="field"><label>Текущий класс</label><select id="profileClass"><option>9 класс</option><option>10 класс</option><option>11 класс</option><option>Выпускник</option><option>Другое</option></select></div>
+    <div class="field"><label>Город</label><input id="profileCity" placeholder="Например, Москва"></div>
+    <div class="field full"><label>Интересующая область</label><select id="profileInterest"><option>Информационные технологии</option><option>Программирование</option><option>Кибербезопасность</option><option>Инженерия и радиоэлектроника</option><option>Химия и биотехнологии</option><option>Пока выбираю</option></select></div>
+   </div><div class="actions"><button class="primary" onclick="saveProfile()">Сохранить профиль</button><button class="ghost" onclick="exportData()">Экспортировать мои данные ↓</button><button class="ghost" onclick="resetData()">Сбросить демо-данные</button></div></div>
+   <div class="callout" style="max-width:720px;margin-top:18px"> Данные сохраняются локально в браузере на этом устройстве. Это демонстрационный MVP: нет регистрации, серверной базы данных и передачи данных в университет. Не вводи паспортные данные и другую конфиденциальную информацию.</div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+function renderGantt(){
+ const host=document.getElementById('ganttGrid');
+ if(!host)return;
+ const months=['Сентябрь','Октябрь','Ноябрь','Декабрь','Январь','Февраль'];
+ const starts=[1,1,2,2,3,1,2,3,4,1,2,3,2,4,1,3,2,1,4,3,2,1,3,4,2,1,3,2,4,1];
+ const ends=[4,5,5,6,6,3,4,6,6,5,6,4,5,6,4,6,5,3,6,5,6,4,5,6,3,5,6,4,5,6];
+ let content='<div class="gantt-month" style="text-align:left">Абитуриент</div>';
+ content+=months.map(month=>`<div class="gantt-month">${month}</div>`).join('');
+ for(let i=0;i<30;i++){
+  const start=starts[i],end=ends[i];
+  const left=(start-1)*100/6;
+  const width=(end-start+1)*100/6-1;
+  content+=`<div class="gantt-name">Абитуриент ${i+1}</div><div class="gantt-cell"><span class="gantt-bar" style="left:${left}%;width:${width}%"></span></div>`;
+ }
+ host.innerHTML=content;
+}
+renderGantt();
+
+</script>
+</body></html>
