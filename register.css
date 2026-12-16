@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 * {
     margin: 0;
@@ -74,3 +75,81 @@ body {
     font-size: 13px;
     margin-bottom: 15px;
 }
+=======
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f8f7;
+}
+
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 45px 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    text-align: center;
+}
+
+.register-box h1 {
+    color: #258d87;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.register-box p {
+    color: #777;
+    margin-bottom: 28px;
+}
+
+.register-box input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 16px;
+    border: 1px solid #dce8e6;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+}
+
+.register-box input:focus {
+    border-color: #258d87;
+}
+
+.register-box button {
+    width: 100%;
+    padding: 15px;
+    background: #258d87;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-box button:hover {
+    background: #1d716c;
+}
+
+#errorMessage {
+    color: #d9534f;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+>>>>>>> 4e5f1d3296cf4a9b037ae777b157f12d003546a3
