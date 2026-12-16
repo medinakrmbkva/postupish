@@ -522,3 +522,279 @@ footer span {
         font-size: 9px;
     }
 }
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8f7;
+    color: #263d3a;
+}
+
+/* ШАПКА */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 9%;
+    background: #ffffff;
+}
+
+.logo {
+    color: #258d87;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.header-label {
+    color: #82928e;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* ГЛАВНЫЙ БЛОК */
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 25px 50px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.eyebrow {
+    color: #258d87;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.intro h1 {
+    margin: 12px 0;
+    font-size: 42px;
+    color: #253b39;
+}
+
+.intro h1 span {
+    color: #258d87;
+}
+
+.intro p {
+    color: #778783;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* БЛОК СПЕЦИАЛЬНОСТИ */
+
+.fact-section {
+    max-width: 600px;
+    margin: auto;
+    transform: translateX(20px);
+}
+
+.select-block {
+    margin-bottom: 20px;
+}
+
+.select-block label {
+    display: block;
+    margin-bottom: 10px;
+    color: #405653;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.specialty-name {
+    padding: 15px;
+    background: #eaf5f2;
+    border-radius: 9px;
+    color: #258d87;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* КАРТОЧКА ФАКТА */
+
+.fact-card {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 12px 40px rgba(37, 80, 74, 0.08);
+}
+
+.fact-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: #258d87;
+}
+
+.fact-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.fact-label {
+    color: #258d87;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.date {
+    color: #9aa8a4;
+    font-size: 12px;
+}
+
+/* ИКОНКА */
+
+.fact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    margin: 20px 0 15px;
+    border-radius: 14px;
+    background: #eaf5f2;
+    color: #258d87;
+    font-size: 28px;
+}
+
+/* ТЕКСТ ФАКТА */
+
+.fact-card h2 {
+    margin-bottom: 10px;
+    color: #263d3a;
+    font-size: 24px;
+}
+
+.fact-card p {
+    color: #71817d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* НИЖНЯЯ ЧАСТЬ КАРТОЧКИ */
+
+.fact-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #edf1ef;
+}
+
+.fact-bottom span {
+    color: #258d87;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.daily-label {
+    color: #9aa8a4 !important;
+}
+
+/* НИЖНИЙ ТЕКСТ */
+
+.bottom-text {
+    margin-top: 15px;
+    text-align: center;
+    color: #879691;
+    font-size: 12px;
+}
+
+/* ПОДВАЛ */
+
+footer {
+    padding: 20px 15px;
+    background: #203b38;
+    text-align: center;
+    color: white;
+}
+
+footer p {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+footer span {
+    color: #b6c9c4;
+    font-size: 12px;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 20px;
+    }
+
+    .header-label {
+        font-size: 9px;
+    }
+
+    .container {
+        padding: 35px 18px 45px;
+    }
+
+    .intro h1 {
+        font-size: 32px;
+    }
+
+    .intro {
+        margin-bottom: 25px;
+    }
+
+    .fact-section {
+        transform: none;
+    }
+
+    .fact-card {
+        padding: 22px 18px;
+    }
+
+    .fact-card h2 {
+        font-size: 21px;
+    }
+
+    .fact-card p {
+        font-size: 13px;
+    }
+
+    .fact-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fact-bottom span {
+        font-size: 9px;
+    }
+}
