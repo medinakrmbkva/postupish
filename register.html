@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="register-box">
+            <h1>Добро пожаловать!</h1>
+            <p>Создайте аккаунт, чтобы продолжить</p>
+
+            <form id="registerForm">
+                <input type="text" id="name" placeholder="Ваше имя" required>
+
+                <input type="email" id="email" placeholder="Электронная почта" required>
+
+                <input type="password" id="password" placeholder="Пароль" minlength="6" required>
+
+                <input type="password" id="confirmPassword" placeholder="Повторите пароль" required>
+
+                <p id="errorMessage"></p>
+
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const error = document.getElementById('errorMessage');
+
+            if (password !== confirmPassword) {
+                error.textContent = 'Пароли не совпадают!';
+                return;
+            }
+
+            if (!name || !email || password.length < 6) {
+                error.textContent = 'Проверьте правильность заполнения!';
+                return;
+            }
+
+            window.location.href = 'код.html';
+        });
+    </script>
+
+</body>
+</html>
