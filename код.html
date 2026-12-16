@@ -101,5 +101,245 @@ function renderGantt(){
 }
 renderGantt();
 </script>
+    <header class="header">
+        <a href="#" class="logo">МИРЭА</a>
+        <span class="header-label">ПУТЬ К ПОСТУПЛЕНИЮ</span>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <span class="eyebrow">ТВОЁ БУДУЩЕЕ НАЧИНАЕТСЯ С ИНТЕРЕСА</span>
+            <h1>МИРЭА: <span>365 открытий</span></h1>
+            <p>
+                Каждый день — новое открытие в мире твоей будущей профессии.
+                Выбери направление и узнавай что-то интересное!
+            </p>
+        </section>
+
+        <section class="fact-section">
+
+            <div class="select-block">
+                <label for="specialty">Выбери интересующее направление</label>
+
+                <select id="specialty">
+                    <option value="programming">Программная инженерия</option>
+                    <option value="cyber">Информационная безопасность</option>
+                    <option value="informatics">Прикладная информатика</option>
+                    <option value="radio">Радиотехника</option>
+                    <option value="chemistry">Химическая технология</option>
+                </select>
+            </div>
+
+            <div class="fact-card">
+                <div class="fact-top">
+                    <span class="fact-label">ТВОЙ ФАКТ ДНЯ</span>
+                    <span class="date" id="currentDate"></span>
+                </div>
+
+                <div class="fact-icon" id="factIcon">✦</div>
+
+                <h2 id="factTitle">Знаешь ли ты?</h2>
+
+                <p id="factText">
+                    Выбери направление, чтобы открыть интересный факт.
+                </p>
+
+                <div class="fact-bottom">
+                    <span id="factNumber">ОТКРЫТИЕ № 01</span>
+                    <span class="daily-label">365 ОТКРЫТИЙ</span>
+                </div>
+            </div>
+
+            <p class="bottom-text">
+                Возвращайся завтра — тебя ждёт новое открытие!
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>МИРЭА: Путь к поступлению</p>
+        <span>Информационный проект для абитуриентов</span>
+    </footer>
+
+    <script>
+        // ФАКТЫ ПО НАПРАВЛЕНИЯМ
+        const facts = {
+            programming: [
+                {
+                    title: "Код — это только начало",
+                    text: "Создание программы включает не только написание кода, но и проектирование, тестирование и постоянное улучшение продукта."
+                },
+                {
+                    title: "Языки программирования разные",
+                    text: "Python часто используют для анализа данных и машинного обучения, а JavaScript — для создания интерактивных веб-сайтов."
+                },
+                {
+                    title: "Программы работают вместе",
+                    text: "Современные приложения часто состоят из множества отдельных компонентов, которые обмениваются данными."
+                },
+                {
+                    title: "Ошибки помогают учиться",
+                    text: "Поиск и исправление ошибок — важная часть работы программиста. Этот процесс называют отладкой."
+                },
+                {
+                    title: "Алгоритмы повсюду",
+                    text: "Алгоритмы используются не только в программировании, но и в навигации, поисковых системах и рекомендациях."
+                }
+            ],
+
+            cyber: [
+                {
+                    title: "Безопасность начинается с человека",
+                    text: "Даже сложные системы могут быть уязвимы из-за невнимательности пользователей. Поэтому цифровая грамотность очень важна."
+                },
+                {
+                    title: "Шифрование защищает данные",
+                    text: "Криптографические методы помогают сделать информацию недоступной для тех, у кого нет ключа."
+                },
+                {
+                    title: "Пароли имеют значение",
+                    text: "Длинные и уникальные пароли помогают защитить учётные записи от несанкционированного доступа."
+                },
+                {
+                    title: "Сети требуют защиты",
+                    text: "Специалисты по информационной безопасности изучают способы защиты сетей, устройств и цифровой информации."
+                },
+                {
+                    title: "Безопасность — постоянный процесс",
+                    text: "Программы и системы регулярно обновляют, чтобы исправлять ошибки и устранять обнаруженные уязвимости."
+                }
+            ],
+
+            informatics: [
+                {
+                    title: "Данные помогают принимать решения",
+                    text: "Анализ больших массивов информации позволяет находить закономерности и делать более обоснованные выводы."
+                },
+                {
+                    title: "Информатика объединяет области",
+                    text: "Прикладная информатика сочетает информационные технологии, математику и знания из разных предметных областей."
+                },
+                {
+                    title: "Базы данных повсюду",
+                    text: "Базы данных используются в интернет-магазинах, банках, университетах и медицинских информационных системах."
+                },
+                {
+                    title: "Автоматизация экономит время",
+                    text: "Информационные системы помогают выполнять повторяющиеся задачи быстрее и с меньшим количеством ошибок."
+                },
+                {
+                    title: "Интерфейс тоже важен",
+                    text: "Удобный интерфейс помогает человеку быстрее находить нужную информацию и пользоваться программой."
+                }
+            ],
+
+            radio: [
+                {
+                    title: "Радиоволны невидимы",
+                    text: "Радиоволны относятся к электромагнитному излучению и используются для передачи информации на расстоянии."
+                },
+                {
+                    title: "Wi-Fi использует радиоволны",
+                    text: "Беспроводные сети передают данные с помощью радиосигналов, позволяя устройствам обмениваться информацией."
+                },
+                {
+                    title: "Антенны имеют значение",
+                    text: "Антенны предназначены для передачи и приёма электромагнитных волн."
+                },
+                {
+                    title: "Радиотехника связана с космосом",
+                    text: "Радиотехнические системы помогают принимать сигналы со спутников и поддерживать связь."
+                },
+                {
+                    title: "Сигналы бывают разными",
+                    text: "В радиотехнике изучают аналоговые и цифровые сигналы, способы их передачи и обработки."
+                }
+            ],
+
+            chemistry: [
+                {
+                    title: "Химия окружает нас",
+                    text: "Химические процессы происходят при приготовлении пищи, работе батареек и создании новых материалов."
+                },
+                {
+                    title: "Материалы можно создавать",
+                    text: "Химические технологии помогают разрабатывать материалы с заданными свойствами для промышленности и науки."
+                },
+                {
+                    title: "Катализаторы ускоряют реакции",
+                    text: "Катализаторы изменяют скорость химических реакций, сами при этом не расходуясь в общем процессе."
+                },
+                {
+                    title: "Полимеры повсюду",
+                    text: "Полимерные материалы используют в медицине, электронике, строительстве и производстве упаковки."
+                },
+                {
+                    title: "Химия помогает экологии",
+                    text: "Химические технологии применяют для очистки воды, переработки отходов и разработки более экологичных материалов."
+                }
+            ]
+        };
+
+        // ДАТА И НОМЕР ДНЯ В ГОДУ
+        function getDayOfYear(date) {
+            const start = new Date(date.getFullYear(), 0, 0);
+            const difference = date - start;
+            return Math.floor(difference / 86400000);
+        }
+
+        // ПОКАЗАТЬ ФАКТ
+        function showFact() {
+            const specialty = document.getElementById("specialty").value;
+            const today = new Date();
+
+            const dayNumber = getDayOfYear(today);
+            const selectedFacts = facts[specialty];
+
+            const factIndex = (dayNumber - 1) % selectedFacts.length;
+            const fact = selectedFacts[factIndex];
+
+            document.getElementById("factTitle").textContent = fact.title;
+            document.getElementById("factText").textContent = fact.text;
+            document.getElementById("factNumber").textContent =
+                "ОТКРЫТИЕ № " + String(factIndex + 1).padStart(2, "0");
+
+            document.getElementById("currentDate").textContent =
+                today.toLocaleDateString("ru-RU", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+
+            const icons = {
+                programming: "⌘",
+                cyber: "◇",
+                informatics: "▦",
+                radio: "〰",
+                chemistry: "⚗"
+            };
+
+            document.getElementById("factIcon").textContent = icons[specialty];
+        }
+
+        // СОХРАНИТЬ ВЫБОР ПОЛЬЗОВАТЕЛЯ
+        const specialtySelect = document.getElementById("specialty");
+
+        const savedSpecialty = localStorage.getItem("mireaSpecialty");
+
+        if (savedSpecialty && facts[savedSpecialty]) {
+            specialtySelect.value = savedSpecialty;
+        }
+
+        specialtySelect.addEventListener("change", function () {
+            localStorage.setItem("mireaSpecialty", this.value);
+            showFact();
+        });
+
+        showFact();
+    </script>
+
 </body>
 </html>
