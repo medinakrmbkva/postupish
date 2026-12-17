@@ -135,10 +135,10 @@ renderGantt();
 
                 <div class="fact-icon">✦</div>
 
-                <h2 id="factTitle">Знаешь ли ты?</h2>
+                <h2 id="factTitle">Информационные системы управляют целыми городами</h2>
 
                 <p id="factText">
-                    Здесь появится интересный факт о специальности.
+                    Современные информационные системы помогают управлять городским транспортом, освещением, водоснабжением и даже дорожным движением, объединяя тысячи устройств в единую сеть.
                 </p>
 
                 <div class="fact-bottom">
@@ -161,46 +161,7 @@ renderGantt();
         <span>Информационный проект для абитуриентов</span>
     </footer>
 
-    <script>
-        // ФАКТЫ О СПЕЦИАЛЬНОСТИ
-        const facts = [
-            {
-                title: "Информационные системы повсюду",
-                text: "Банки, университеты, магазины и больницы используют информационные системы для хранения и обработки данных."
-            },
-           
-        ];
+   <div class="fact-card">
 
-        // ОПРЕДЕЛЕНИЕ ДНЯ ГОДА
-        function getDayOfYear(date) {
-            const start = new Date(date.getFullYear(), 0, 0);
-            return Math.floor((date - start) / 86400000);
-        }
-
-        // ОТОБРАЖЕНИЕ ФАКТА
-        function showFact() {
-            const today = new Date();
-
-            const dayNumber = getDayOfYear(today);
-            const factIndex = (dayNumber - 1) % facts.length;
-
-            const fact = facts[factIndex];
-
-            document.getElementById("factTitle").textContent = fact.title;
-            document.getElementById("factText").textContent = fact.text;
-
-            document.getElementById("factNumber").textContent =
-                "ОТКРЫТИЕ № " + String(factIndex + 1).padStart(2, "0");
-
-            document.getElementById("currentDate").textContent =
-                today.toLocaleDateString("ru-RU", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                });
-        }
-
-        showFact();
-    </script>
-</body>
+   
 </html>
