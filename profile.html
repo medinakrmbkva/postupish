@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль | МИРЭА: Путь к поступлению</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">МИРЭА: путь к поступлению</div>
+
+        <div class="nav-label">ЛИЧНЫЙ КАБИНЕТ</div>
+
+        <nav class="nav">
+            <a href="код.html" class="nav-link">Главная</a>
+            <a href="ege.html" class="nav-link">Вступительные экзамены</a>
+            <a href="about.html" class="nav-link">Обо мне</a>
+            <a href="achievements.html" class="nav-link">Достижения</a>
+            <a href="profile.html" class="nav-link active">Профиль</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="crumb">Личный кабинет / Профиль</div>
+            <div class="avatar" id="avatar">А</div>
+        </header>
+
+        <div class="content">
+
+            <section class="page">
+
+                <div class="page-head">
+                    <div class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</div>
+                    <h1>Мой профиль</h1>
+                    <p>Здесь собрана основная информация о тебе и твоём пути к поступлению.</p>
+                </div>
+
+                <div class="profile-card">
+
+                    <div class="profile-top">
+                        <div class="profile-avatar" id="profileAvatar">А</div>
+
+                        <div class="profile-heading">
+                            <h2 id="profileName">Абитуриент</h2>
+                            <p id="profileEmail">Данные аккаунта</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-divider"></div>
+
+                    <h3>Данные аккаунта</h3>
+
+                    <div class="profile-grid">
+
+                        <div class="profile-field">
+                            <span>Имя</span>
+                            <strong id="userName">Не указано</strong>
+                        </div>
+
+                        <div class="profile-field">
+                            <span>Электронная почта</span>
+                            <strong id="userEmail">Не указана</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-divider"></div>
+
+                    <h3>Информация об абитуриенте</h3>
+
+                    <div class="profile-grid">
+
+                        <div class="profile-field">
+                            <span>ФИО</span>
+                            <strong id="aboutName">Не указано</strong>
+                        </div>
+
+                        <div class="profile-field">
+                            <span>Учебное заведение</span>
+                            <strong id="aboutSchool">Не указано</strong>
+                        </div>
+
+                        <div class="profile-field">
+                            <span>Класс</span>
+                            <strong id="aboutClass">Не указан</strong>
+                        </div>
+
+                        <div class="profile-field">
+                            <span>Интересующее направление</span>
+                            <strong id="aboutDirection">Не указано</strong>
+                        </div>
+
+                        <div class="profile-field full">
+                            <span>Цель поступления</span>
+                            <strong id="aboutGoal">Не указана</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-actions">
+                        <a href="about.html" class="edit-button">
+                            Редактировать информацию
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="profile-note">
+                    <div class="note-icon">💡</div>
+                    <div>
+                        <h3>Твой путь к поступлению</h3>
+                        <p>
+                            Заполняй информацию о себе, добавляй достижения
+                            и следи за результатами экзаменов, чтобы видеть
+                            свой прогресс.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    function getData(key) {
+        try {
+            return JSON.parse(localStorage.getItem(key) || "null");
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function showValue(id, value, fallback) {
+        document.getElementById(id).textContent =
+            value && String(value).trim() ? value : fallback;
+    }
+
+    const user = getData("mireaUser");
+    const about = getData("mireaAbout");
+
+    if (user) {
+        const name = user.name || "Абитуриент";
+        const email = user.email || "Электронная почта не указана";
+        const firstLetter = name.trim().charAt(0).toUpperCase() || "А";
+
+        showValue("profileName", name, "Абитуриент");
+        showValue("profileEmail", email, "Данные аккаунта");
+        showValue("userName", name, "Не указано");
+        showValue("userEmail", email, "Не указана");
+
+        document.getElementById("avatar").textContent = firstLetter;
+        document.getElementById("profileAvatar").textContent = firstLetter;
+    }
+
+    if (about) {
+        showValue("aboutName", about.name, "Не указано");
+        showValue("aboutSchool", about.school, "Не указано");
+        showValue("aboutClass", about.className, "Не указан");
+        showValue("aboutDirection", about.direction, "Не указано");
+        showValue("aboutGoal", about.goal, "Не указана");
+    }
+</script>
+
+</body>
+</html>

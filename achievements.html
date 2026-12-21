@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Достижения | МИРЭА: Путь к поступлению</title>
+    <link rel="stylesheet" href="achievements.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">МИРЭА: путь к поступлению</div>
+
+        <div class="nav-label">ЛИЧНЫЙ КАБИНЕТ</div>
+
+        <nav class="nav">
+            <a href="код.html" class="nav-link">Главная</a>
+            <a href="ege.html" class="nav-link">Вступительные экзамены</a>
+            <a href="about.html" class="nav-link">Обо мне</a>
+            <a href="achievements.html" class="nav-link active">Достижения</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="crumb">Личный кабинет / Достижения</div>
+            <div class="avatar" id="avatar">А</div>
+        </header>
+
+        <div class="content">
+
+            <section class="page">
+
+                <div class="page-head">
+                    <div class="eyebrow">ТВОЁ ПОРТФОЛИО</div>
+                    <h1>Мои достижения</h1>
+                    <p>Собирай свои награды, сертификаты и успехи в одном месте.</p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <span>Всего достижений</span>
+                            <strong id="totalCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🥇</div>
+                        <div class="stat-info">
+                            <span>Победы и призовые места</span>
+                            <strong id="winCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-info">
+                            <span>Сертификаты</span>
+                            <strong id="certificateCount">0</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Добавить достижение</h2>
+                            <p>Заполни информацию о своём успехе.</p>
+                        </div>
+                    </div>
+
+                    <form id="achievementForm">
+
+                        <div class="form-grid">
+
+                            <div class="field full">
+                                <label for="achievementName">Название достижения</label>
+                                <input
+                                    type="text"
+                                    id="achievementName"
+                                    placeholder="Например, победа в олимпиаде по информатике"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="achievementType">Категория</label>
+                                <select id="achievementType" required>
+                                    <option value="">Выбери категорию</option>
+                                    <option value="Олимпиада">Олимпиада</option>
+                                    <option value="Конкурс">Конкурс</option>
+                                    <option value="Сертификат">Сертификат</option>
+                                    <option value="Проект">Проект</option>
+                                    <option value="Другое">Другое</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="achievementResult">Результат</label>
+                                <select id="achievementResult" required>
+                                    <option value="">Выбери результат</option>
+                                    <option value="Победитель">Победитель</option>
+                                    <option value="Призёр">Призёр</option>
+                                    <option value="Участник">Участник</option>
+                                    <option value="Получен сертификат">Получен сертификат</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="achievementDate">Дата получения</label>
+                                <input type="date" id="achievementDate" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="achievementOrganizer">Организатор</label>
+                                <input
+                                    type="text"
+                                    id="achievementOrganizer"
+                                    placeholder="Название организации"
+                                >
+                            </div>
+
+                            <div class="field full">
+                                <label for="achievementDescription">Описание</label>
+                                <textarea
+                                    id="achievementDescription"
+                                    placeholder="Дополнительная информация о достижении..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="actions">
+                            <button type="submit" class="primary">
+                                + Добавить достижение
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="list-heading">
+                        <div>
+                            <h2>Мои награды и успехи</h2>
+                            <p>Все добавленные достижения хранятся здесь.</p>
+                        </div>
+
+                        <select id="filterType" class="filter">
+                            <option value="Все">Все категории</option>
+                            <option value="Олимпиада">Олимпиады</option>
+                            <option value="Конкурс">Конкурсы</option>
+                            <option value="Сертификат">Сертификаты</option>
+                            <option value="Проект">Проекты</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+
+                    <div id="achievementsList" class="achievements-list">
+                        <div class="empty">
+                            Пока достижений нет. Добавь первое достижение!
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const form = document.getElementById("achievementForm");
+    const list = document.getElementById("achievementsList");
+    const filter = document.getElementById("filterType");
+
+    let achievements = JSON.parse(
+        localStorage.getItem("mireaAchievements") || "[]"
+    );
+
+    function saveAchievements() {
+        localStorage.setItem(
+            "mireaAchievements",
+            JSON.stringify(achievements)
+        );
+    }
+
+    function escapeHTML(value) {
+        return String(value || "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function updateStats() {
+        document.getElementById("totalCount").textContent =
+            achievements.length;
+
+        document.getElementById("winCount").textContent =
+            achievements.filter(item =>
+                item.result === "Победитель" ||
+                item.result === "Призёр"
+            ).length;
+
+        document.getElementById("certificateCount").textContent =
+            achievements.filter(item =>
+                item.type === "Сертификат"
+            ).length;
+    }
+
+    function renderAchievements() {
+        const selectedType = filter.value;
+
+        const filtered = achievements.filter(item =>
+            selectedType === "Все" || item.type === selectedType
+        );
+
+        if (filtered.length === 0) {
+            list.innerHTML = `
+                <div class="empty">
+                    ${achievements.length === 0
+                        ? "Пока достижений нет. Добавь первое достижение!"
+                        : "В этой категории пока нет достижений."}
+                </div>
+            `;
+            updateStats();
+            return;
+        }
+
+        list.innerHTML = filtered.map(item => `
+            <div class="achievement-item">
+
+                <div class="achievement-icon">🏅</div>
+
+                <div class="achievement-info">
+                    <h3>${escapeHTML(item.name)}</h3>
+
+                    <div class="achievement-tags">
+                        <span class="tag">${escapeHTML(item.type)}</span>
+                        <span class="tag result">${escapeHTML(item.result)}</span>
+                    </div>
+
+                    <p class="achievement-meta">
+                        ${escapeHTML(item.date)}
+                        ${item.organizer
+                            ? " · " + escapeHTML(item.organizer)
+                            : ""}
+                    </p>
+
+                    ${item.description
+                        ? `<p class="achievement-description">
+                            ${escapeHTML(item.description)}
+                           </p>`
+                        : ""}
+                </div>
+
+                <button
+                    class="delete-btn"
+                    type="button"
+                    data-id="${escapeHTML(item.id)}"
+                    aria-label="Удалить достижение"
+                >
+                    Удалить
+                </button>
+
+            </div>
+        `).join("");
+
+        updateStats();
+    }
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const achievement = {
+            id: Date.now().toString(),
+            name: document.getElementById("achievementName").value.trim(),
+            type: document.getElementById("achievementType").value,
+            result: document.getElementById("achievementResult").value,
+            date: document.getElementById("achievementDate").value,
+            organizer: document.getElementById("achievementOrganizer").value.trim(),
+            description: document.getElementById("achievementDescription").value.trim()
+        };
+
+        if (!achievement.name || !achievement.type ||
+            !achievement.result || !achievement.date) {
+            return;
+        }
+
+        achievements.unshift(achievement);
+
+        saveAchievements();
+        form.reset();
+        renderAchievements();
+    });
+
+    list.addEventListener("click", function(event) {
+        const button = event.target.closest(".delete-btn");
+
+        if (!button) return;
+
+        const id = button.dataset.id;
+
+        achievements = achievements.filter(item => item.id !== id);
+
+        saveAchievements();
+        renderAchievements();
+    });
+
+    filter.addEventListener("change", renderAchievements);
+
+    const user = JSON.parse(localStorage.getItem("mireaUser") || "null");
+
+    if (user && user.name) {
+        document.getElementById("avatar").textContent =
+            user.name.trim().charAt(0).toUpperCase();
+    }
+
+    renderAchievements();
+</script>
+
+</body>
+</html>

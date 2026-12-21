@@ -1,0 +1,518 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8fa;
+    color: #263746;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e8eeee;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 700;
+    color: #258d87;
+    line-height: 1.4;
+    margin-bottom: 45px;
+}
+
+.nav-label {
+    color: #9aa8ae;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin: 0 0 15px 12px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 15px;
+    border-radius: 10px;
+    color: #65747c;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    background: #edf8f7;
+    color: #258d87;
+}
+
+.nav-link.active {
+    background: #e7f5f3;
+    color: #258d87;
+    font-weight: 700;
+}
+
+/* ОСНОВНАЯ ЧАСТЬ */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8eeee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.crumb {
+    color: #89979e;
+    font-size: 13px;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #258d87;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 40px;
+}
+
+.page {
+    width: 100%;
+}
+
+.page-head {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #258d87;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.page-head h1 {
+    font-size: 32px;
+    color: #263746;
+    margin-bottom: 10px;
+}
+
+.page-head p {
+    color: #819097;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* СТАТИСТИКА */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e8eeee;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(35, 75, 80, 0.035);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf6f4;
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.stat-info span {
+    color: #849299;
+    font-size: 12px;
+}
+
+.stat-info strong {
+    color: #263746;
+    font-size: 25px;
+}
+
+/* КАРТОЧКИ */
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e8eeee;
+    border-radius: 17px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(35, 75, 80, 0.035);
+}
+
+.card-heading,
+.list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.card h2,
+.list-heading h2 {
+    font-size: 19px;
+    color: #263746;
+    margin-bottom: 7px;
+}
+
+.card-heading p,
+.list-heading p {
+    color: #89979e;
+    font-size: 13px;
+}
+
+/* ФОРМА */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #52636b;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dfe8e8;
+    border-radius: 9px;
+    background: #fbfdfd;
+    color: #263746;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: #258d87;
+    box-shadow: 0 0 0 3px rgba(37, 141, 135, 0.1);
+}
+
+/* КНОПКИ */
+
+.actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 25px;
+}
+
+.primary {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 25px;
+    background: #258d87;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary:hover {
+    background: #207b76;
+    transform: translateY(-1px);
+}
+
+/* СПИСОК ПРЕДМЕТОВ */
+
+.exam-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.exam-item {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 19px;
+    border: 1px solid #e9eeee;
+    border-radius: 12px;
+    background: #fcfefe;
+    transition: 0.2s;
+}
+
+.exam-item:hover {
+    border-color: #c9e5e2;
+    background: #faffff;
+}
+
+.exam-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf6f4;
+    border-radius: 11px;
+    font-size: 22px;
+}
+
+.exam-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.exam-info h3 {
+    color: #263746;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.exam-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #edf4f4;
+    color: #61747a;
+    font-size: 11px;
+}
+
+.exam-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.exam-score strong {
+    color: #258d87;
+    font-size: 23px;
+}
+
+.exam-score span {
+    color: #89979e;
+    font-size: 11px;
+}
+
+.delete-btn {
+    border: none;
+    background: transparent;
+    color: #bd7777;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 7px;
+    border-radius: 6px;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover {
+    background: #fff0f0;
+    color: #a64e4e;
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: #89979e;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #fbfdfd;
+    border: 1px dashed #dce7e7;
+    border-radius: 12px;
+}
+
+/* ИНФОРМАЦИОННЫЙ БЛОК */
+
+.information-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    background: #f0f8f7;
+    border-color: #dcefeb;
+}
+
+.information-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.information-card h2 {
+    margin-bottom: 10px;
+}
+
+.information-card p {
+    color: #65747c;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 13px;
+}
+
+.official-link {
+    color: #258d87;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.official-link:hover {
+    text-decoration: underline;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .content {
+        padding: 30px 25px;
+    }
+
+    .topbar {
+        padding: 0 25px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .topbar {
+        height: 60px;
+    }
+
+    .content {
+        padding: 25px 16px;
+    }
+
+    .page-head h1 {
+        font-size: 26px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card-heading,
+    .list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .exam-item {
+        flex-wrap: wrap;
+    }
+
+    .exam-score {
+        margin-left: auto;
+    }
+
+    .delete-btn {
+        margin-left: auto;
+    }
+
+    .information-card {
+        flex-direction: column;
+    }
+}

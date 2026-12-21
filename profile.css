@@ -1,0 +1,354 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8fa;
+    color: #263746;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* БОКОВОЕ МЕНЮ */
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e8eeee;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 700;
+    color: #258d87;
+    line-height: 1.4;
+    margin-bottom: 45px;
+}
+
+.nav-label {
+    color: #9aa8ae;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin: 0 0 15px 12px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: block;
+    padding: 13px 15px;
+    border-radius: 10px;
+    color: #65747c;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    background: #edf8f7;
+    color: #258d87;
+}
+
+.nav-link.active {
+    background: #e7f5f3;
+    color: #258d87;
+    font-weight: 700;
+}
+
+/* ОСНОВНАЯ ЧАСТЬ */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8eeee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+.crumb {
+    color: #89979e;
+    font-size: 13px;
+}
+
+.avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #258d87;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 40px;
+}
+
+.page {
+    width: 100%;
+}
+
+.page-head {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #258d87;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.page-head h1 {
+    font-size: 32px;
+    color: #263746;
+    margin-bottom: 10px;
+}
+
+.page-head p {
+    color: #819097;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* КАРТОЧКА ПРОФИЛЯ */
+
+.profile-card {
+    background: #ffffff;
+    border: 1px solid #e8eeee;
+    border-radius: 17px;
+    padding: 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(35, 75, 80, 0.035);
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #258d87;
+    color: #ffffff;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.profile-heading h2 {
+    color: #263746;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.profile-heading p {
+    color: #89979e;
+    font-size: 14px;
+}
+
+.profile-divider {
+    height: 1px;
+    background: #edf1f1;
+    margin: 28px 0;
+}
+
+.profile-card h3 {
+    color: #263746;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+/* ИНФОРМАЦИЯ */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 23px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f8fbfb;
+    border: 1px solid #edf2f2;
+    min-width: 0;
+}
+
+.profile-field.full {
+    grid-column: 1 / -1;
+}
+
+.profile-field span {
+    color: #89979e;
+    font-size: 12px;
+}
+
+.profile-field strong {
+    color: #354750;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* КНОПКА РЕДАКТИРОВАНИЯ */
+
+.profile-actions {
+    margin-top: 25px;
+}
+
+.edit-button {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 9px;
+    background: #258d87;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.edit-button:hover {
+    background: #207b76;
+    transform: translateY(-1px);
+}
+
+/* ИНФОРМАЦИОННЫЙ БЛОК */
+
+.profile-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 23px;
+    border: 1px solid #dcefeb;
+    border-radius: 15px;
+    background: #f0f8f7;
+}
+
+.note-icon {
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.profile-note h3 {
+    color: #263746;
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.profile-note p {
+    color: #65747c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* АДАПТИВНОСТЬ */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .content {
+        padding: 30px 25px;
+    }
+
+    .topbar {
+        padding: 0 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .topbar {
+        height: 60px;
+    }
+
+    .content {
+        padding: 25px 16px;
+    }
+
+    .page-head h1 {
+        font-size: 26px;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-field.full {
+        grid-column: auto;
+    }
+
+    .profile-note {
+        padding: 18px;
+    }
+}

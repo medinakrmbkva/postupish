@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вступительные экзамены | МИРЭА: Путь к поступлению</title>
+    <link rel="stylesheet" href="ege.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">МИРЭА: путь к поступлению</div>
+
+        <div class="nav-label">ЛИЧНЫЙ КАБИНЕТ</div>
+
+        <nav class="nav">
+            <a href="код.html" class="nav-link">Главная</a>
+            <a href="ege.html" class="nav-link active">Вступительные экзамены</a>
+            <a href="about.html" class="nav-link">Обо мне</a>
+            <a href="achievements.html" class="nav-link">Достижения</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="crumb">Личный кабинет / Вступительные экзамены</div>
+            <div class="avatar" id="avatar">А</div>
+        </header>
+
+        <div class="content">
+
+            <section class="page">
+
+                <div class="page-head">
+                    <div class="eyebrow">ПОДГОТОВКА К ПОСТУПЛЕНИЮ</div>
+                    <h1>Вступительные экзамены</h1>
+                    <p>Следи за своими результатами ЕГЭ и планируй подготовку к поступлению.</p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-info">
+                            <span>Предметов добавлено</span>
+                            <strong id="subjectCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <span>Средний балл</span>
+                            <strong id="averageScore">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <span>Сумма баллов</span>
+                            <strong id="totalScore">0</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h2>Мои результаты ЕГЭ</h2>
+                            <p>Добавь предметы и укажи свои баллы или планируемый результат.</p>
+                        </div>
+                    </div>
+
+                    <form id="examForm">
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="subject">Предмет</label>
+                                <select id="subject" required>
+                                    <option value="">Выбери предмет</option>
+                                    <option value="Русский язык">Русский язык</option>
+                                    <option value="Математика (профиль)">Математика (профиль)</option>
+                                    <option value="Информатика">Информатика</option>
+                                    <option value="Физика">Физика</option>
+                                    <option value="Химия">Химия</option>
+                                    <option value="Обществознание">Обществознание</option>
+                                    <option value="Иностранный язык">Иностранный язык</option>
+                                    <option value="Биология">Биология</option>
+                                    <option value="История">История</option>
+                                    <option value="Литература">Литература</option>
+                                    <option value="География">География</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="score">Количество баллов</label>
+                                <input
+                                    type="number"
+                                    id="score"
+                                    min="0"
+                                    max="100"
+                                    placeholder="Например, 85"
+                                    required
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="examStatus">Статус результата</label>
+                                <select id="examStatus" required>
+                                    <option value="Планирую сдать">Планирую сдать</option>
+                                    <option value="Сдал(а)">Сдал(а)</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="actions">
+                            <button type="submit" class="primary">
+                                + Добавить предмет
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="list-heading">
+                        <div>
+                            <h2>Мои предметы</h2>
+                            <p>Здесь отображаются добавленные результаты.</p>
+                        </div>
+                    </div>
+
+                    <div id="examList" class="exam-list">
+                        <div class="empty">
+                            Пока предметы не добавлены. Добавь первый результат!
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card information-card">
+                    <div class="information-icon">ℹ️</div>
+                    <div>
+                        <h2>Важно знать</h2>
+                        <p>
+                            Проходные баллы и перечень вступительных испытаний
+                            могут меняться в зависимости от направления подготовки
+                            и года поступления. Перед подачей документов проверяй
+                            актуальную информацию на официальном сайте МИРЭА.
+                        </p>
+                        <a
+                            href="https://www.mirea.ru/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="official-link"
+                        >
+                            Официальный сайт МИРЭА →
+                        </a>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const examForm = document.getElementById("examForm");
+    const examList = document.getElementById("examList");
+
+    let exams = JSON.parse(
+        localStorage.getItem("mireaExams") || "[]"
+    );
+
+    function saveExams() {
+        localStorage.setItem("mireaExams", JSON.stringify(exams));
+    }
+
+    function escapeHTML(value) {
+        return String(value || "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function updateStats() {
+        const total = exams.reduce((sum, item) => {
+            return sum + Number(item.score);
+        }, 0);
+
+        const average = exams.length
+            ? (total / exams.length).toFixed(1)
+            : "—";
+
+        document.getElementById("subjectCount").textContent = exams.length;
+        document.getElementById("averageScore").textContent = average;
+        document.getElementById("totalScore").textContent = total;
+    }
+
+    function renderExams() {
+        if (exams.length === 0) {
+            examList.innerHTML = `
+                <div class="empty">
+                    Пока предметы не добавлены. Добавь первый результат!
+                </div>
+            `;
+
+            updateStats();
+            return;
+        }
+
+        examList.innerHTML = exams.map(item => `
+            <div class="exam-item">
+
+                <div class="exam-icon">📘</div>
+
+                <div class="exam-info">
+                    <h3>${escapeHTML(item.subject)}</h3>
+                    <span class="exam-status">${escapeHTML(item.status)}</span>
+                </div>
+
+                <div class="exam-score">
+                    <strong>${escapeHTML(item.score)}</strong>
+                    <span>из 100 баллов</span>
+                </div>
+
+                <button
+                    class="delete-btn"
+                    type="button"
+                    data-id="${escapeHTML(item.id)}"
+                >
+                    Удалить
+                </button>
+
+            </div>
+        `).join("");
+
+        updateStats();
+    }
+
+    examForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const subject = document.getElementById("subject").value;
+        const score = Number(document.getElementById("score").value);
+        const status = document.getElementById("examStatus").value;
+
+        if (!subject || !Number.isInteger(score) || score < 0 || score > 100) {
+            alert("Укажи предмет и балл от 0 до 100.");
+            return;
+        }
+
+        if (exams.some(item => item.subject === subject)) {
+            alert("Этот предмет уже добавлен. Удали старую запись, чтобы изменить результат.");
+            return;
+        }
+
+        exams.push({
+            id: Date.now().toString(),
+            subject: subject,
+            score: score,
+            status: status
+        });
+
+        saveExams();
+        examForm.reset();
+        renderExams();
+    });
+
+    examList.addEventListener("click", function(event) {
+        const button = event.target.closest(".delete-btn");
+
+        if (!button) return;
+
+        exams = exams.filter(item => item.id !== button.dataset.id);
+
+        saveExams();
+        renderExams();
+    });
+
+    const user = JSON.parse(localStorage.getItem("mireaUser") || "null");
+
+    if (user && user.name) {
+        document.getElementById("avatar").textContent =
+            user.name.trim().charAt(0).toUpperCase();
+    }
+
+    renderExams();
+</script>
+
+</body>
+</html>

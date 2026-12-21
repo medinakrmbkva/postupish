@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне — МИРЭА: путь к поступлению</title>
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div>
+                <strong>МИРЭА: путь к поступлению</strong>
+                <small>ЛИЧНЫЙ КАБИНЕТ</small>
+            </div>
+        </div>
+
+        <div class="nav-label">ЛИЧНЫЙ КАБИНЕТ</div>
+
+        <nav class="nav">
+            <a class="nav-link" href="код.html">Главная</a>
+            <a class="nav-link active" href="about.html">Обо мне</a>
+            <a class="nav-link" href="achievements.html">Достижения</a>
+            <a class="nav-link" href="ege.html">Вступительные экзамены</a>
+            <a class="nav-link" href="profile.html">Профиль</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="crumb">
+                МИРЭА: путь к поступлению / <b>Обо мне</b>
+            </div>
+            <div class="avatar" id="avatar">А</div>
+        </header>
+
+        <div class="content">
+            <section class="page active">
+                <div class="page-head">
+                    <div>
+                        <span class="eyebrow">ЛИЧНАЯ ИНФОРМАЦИЯ</span>
+                        <h1>Обо мне</h1>
+                        <p>Заполни информацию о себе, чтобы подготовиться к поступлению.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Основная информация</h3>
+
+                    <form id="aboutForm">
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="fullName">ФИО</label>
+                                <input id="fullName" type="text" placeholder="Иванов Иван Иванович">
+                            </div>
+
+                            <div class="field">
+                                <label for="school">Учебное заведение</label>
+                                <input id="school" type="text" placeholder="Название школы">
+                            </div>
+
+                            <div class="field">
+                                <label for="className">Класс</label>
+                                <select id="className">
+                                    <option value="">Выбери класс</option>
+                                    <option>9 класс</option>
+                                    <option>10 класс</option>
+                                    <option>11 класс</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="direction">Интересующее направление</label>
+                                <select id="direction">
+                                    <option value="">Выбери направление</option>
+                                    <option>Информационные системы и технологии</option>
+                                    <option>Программная инженерия</option>
+                                    <option>Информационная безопасность</option>
+                                    <option>Радиотехника</option>
+                                    <option>Химическая технология</option>
+                                    <option>Другое</option>
+                                </select>
+                            </div>
+
+                            <div class="field full">
+                                <label for="goal">Моя цель</label>
+                                <input id="goal" type="text" placeholder="Например, поступить в РТУ МИРЭА">
+                            </div>
+
+                        </div>
+
+                        <div class="actions">
+                            <button class="primary" type="submit">Сохранить информацию</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-top:18px">
+                    <h3>Моя информация</h3>
+                    <div id="aboutPreview" class="empty">
+                        Заполни форму, чтобы здесь появилась информация о тебе.
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+const form = document.getElementById('aboutForm');
+
+const fields = {
+    fullName: document.getElementById('fullName'),
+    school: document.getElementById('school'),
+    className: document.getElementById('className'),
+    direction: document.getElementById('direction'),
+    goal: document.getElementById('goal')
+};
+
+const preview = document.getElementById('aboutPreview');
+
+function loadAbout() {
+    const saved = JSON.parse(localStorage.getItem('mireaAbout') || '{}');
+
+    Object.keys(fields).forEach(key => {
+        fields[key].value = saved[key] || '';
+    });
+
+    renderPreview(saved);
+}
+
+function renderPreview(data) {
+    if (!data.fullName && !data.school && !data.className &&
+        !data.direction && !data.goal) {
+        preview.className = 'empty';
+        preview.textContent = 'Заполни форму, чтобы здесь появилась информация о тебе.';
+        return;
+    }
+
+    preview.className = 'about-preview';
+
+    preview.innerHTML = `
+        <div class="preview-row">
+            <span>ФИО</span>
+            <b>${escapeHTML(data.fullName || 'Не указано')}</b>
+        </div>
+        <div class="preview-row">
+            <span>Учебное заведение</span>
+            <b>${escapeHTML(data.school || 'Не указано')}</b>
+        </div>
+        <div class="preview-row">
+            <span>Класс</span>
+            <b>${escapeHTML(data.className || 'Не указан')}</b>
+        </div>
+        <div class="preview-row">
+            <span>Направление</span>
+            <b>${escapeHTML(data.direction || 'Не выбрано')}</b>
+        </div>
+        <div class="preview-row">
+            <span>Цель</span>
+            <b>${escapeHTML(data.goal || 'Не указана')}</b>
+        </div>
+    `;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[char]);
+}
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const data = {};
+
+    Object.keys(fields).forEach(key => {
+        data[key] = fields[key].value.trim();
+    });
+
+    localStorage.setItem('mireaAbout', JSON.stringify(data));
+
+    renderPreview(data);
+    alert('Информация успешно сохранена!');
+});
+
+const user = JSON.parse(localStorage.getItem('mireaUser') || 'null');
+
+if (user && user.name) {
+    document.getElementById('avatar').textContent =
+        user.name.trim().charAt(0).toUpperCase();
+}
+
+loadAbout();
+</script>
+
+</body>
+</html>
